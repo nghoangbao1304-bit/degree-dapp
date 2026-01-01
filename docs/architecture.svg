@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
+  <style>
+    .box { fill:#fff; stroke:#333; stroke-width:1.5; rx:8; }
+    .title { font: bold 16px sans-serif; }
+    .label { font: 12px sans-serif; fill:#222; }
+    .small { font: 11px sans-serif; fill:#444; }
+    .arrow { stroke:#333; stroke-width:1.6; fill:none; marker-end:url(#arrowhead);}    
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- Left: User + Browser -->
+  <g transform="translate(40,40)">
+    <rect class="box" x="0" y="0" width="220" height="120" />
+    <text class="title" x="110" y="28" text-anchor="middle">User (Browser)</text>
+    <text class="small" x="110" y="52" text-anchor="middle">Issuer / Verifier</text>
+    <rect x="18" y="64" width="184" height="36" rx="6" fill="#f6f9ff" stroke="#cbd7ff" />
+    <text class="label" x="110" y="86" text-anchor="middle">React App (src/App.js)</text>
+  </g>
+
+  <!-- Middle top: Pinata/IPFS -->
+  <g transform="translate(360,40)">
+    <rect class="box" x="0" y="0" width="220" height="80" />
+    <text class="title" x="110" y="28" text-anchor="middle">IPFS / Pinata</text>
+    <text class="small" x="110" y="50" text-anchor="middle">File storage (pinFileToIPFS)</text>
+  </g>
+
+  <!-- Middle bottom: Blockchain Provider -->
+  <g transform="translate(360,160)">
+    <rect class="box" x="0" y="0" width="420" height="140" />
+    <text class="title" x="210" y="24" text-anchor="middle">Ethereum Network / Provider</text>
+    <text class="small" x="210" y="48" text-anchor="middle">Alchemy / Sepolia (ALCHEMY_API_URL)</text>
+
+    <!-- MetaMask -->
+    <rect x="20" y="64" width="140" height="56" rx="6" fill="#fff7e6" stroke="#ffd59e" />
+    <text class="label" x="90" y="88" text-anchor="middle">MetaMask</text>
+
+    <!-- Contract -->
+    <rect x="200" y="64" width="200" height="56" rx="6" fill="#e8fff0" stroke="#87e0a9" />
+    <text class="label" x="300" y="80" text-anchor="middle">DegreeSystem</text>
+    <text class="small" x="300" y="96" text-anchor="middle">issueDegree / verifyDegree</text>
+  </g>
+
+  <!-- Right: Backend scripts & artifacts -->
+  <g transform="translate(820,40)">
+    <rect class="box" x="0" y="0" width="160" height="120" />
+    <text class="title" x="80" y="28" text-anchor="middle">Dev / Scripts</text>
+    <text class="small" x="80" y="52" text-anchor="middle">scripts/deploy.js</text>
+    <text class="small" x="80" y="68" text-anchor="middle">scripts/generate_data.js</text>
+    <text class="small" x="80" y="86" text-anchor="middle">artifacts/ & src/DegreeSystemABI.json</text>
+  </g>
+
+  <!-- Arrows: Browser -> Pinata -->
+  <path class="arrow" d="M260 92 L360 92" />
+  <text class="small" x="310" y="86" text-anchor="middle">upload file (pinFileToIPFS)</text>
+
+  <!-- Browser -> MetaMask / Provider -->
+  <path class="arrow" d="M240 120 L380 180" />
+  <text class="small" x="320" y="150" text-anchor="middle">sign tx (issueDegree)</text>
+
+  <!-- Provider -> Contract -->
+  <path class="arrow" d="M520 220 L640 220" />
+  <text class="small" x="580" y="212" text-anchor="middle">on-chain store / read</text>
+
+  <!-- Contract -> Artifacts -->
+  <path class="arrow" d="M760 120 L820 120" />
+  <text class="small" x="790" y="112" text-anchor="middle">ABI / deploy</text>
+
+  <!-- Test data flow -->
+  <g transform="translate(40,220)">
+    <rect class="box" x="0" y="0" width="320" height="160" />
+    <text class="title" x="160" y="28" text-anchor="middle">Test Data / PDF Generator</text>
+    <text class="small" x="160" y="52" text-anchor="middle">scripts/generate_data.js → scripts/test_data/</text>
+    <text class="small" x="160" y="72" text-anchor="middle">Creates PDF diplomas + data_list.csv</text>
+  </g>
+
+  <path class="arrow" d="M220 320 L380 320" />
+  <text class="small" x="300" y="312" text-anchor="middle">use file to compute SHA-256</text>
+
+  <!-- Footer note -->
+  <text class="small" x="500" y="680" text-anchor="middle">Architecture: Browser (React) ↔ Pinata/IPFS, Browser ↔ Ethereum via MetaMask/Provider, Smart Contract stores degree metadata (ipfsCid, fileHash)</text>
+
+</svg>
